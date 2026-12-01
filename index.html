@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Convite Especial</title>
+  <style>
+    :root {
+      --bg: #f6f1eb;
+      --card: #ffffff;
+      --primary: #2d5a4c;
+      --primary-hover: #214439;
+      --accent: #c89d54;
+      --text: #222222;
+      --muted: #666666;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+
+    .envelope-screen {
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+    }
+
+    .envelope {
+      width: 100%;
+      height: 220px;
+      background: var(--primary);
+      border-radius: 16px;
+      position: relative;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.12);
+      cursor: pointer;
+      transition: transform 0.25s ease;
+    }
+
+    .envelope:hover {
+      transform: translateY(-4px);
+    }
+
+    .seal {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #fff;
+      font-size: 0.9rem;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .envelope-hint {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .invite-card {
+      display: none;
+      max-width: 440px;
+      width: 100%;
+      background: var(--card);
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      animation: fadeIn 0.45s ease;
+    }
+
+    .invite-card.active {
+      display: block;
+    }
+
+    .tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .details {
+      background: #faf8f5;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 24px;
+      text-align: left;
+      display: grid;
+      gap: 12px;
+      font-size: 0.95rem;
+    }
+
+    .actions {
+      display: grid;
+      gap: 12px;
+    }
+
+    button, a.btn {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #efeae2;
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: #e3dcd0;
+    }
+
+    .toast {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--primary);
+      min-height: 20px;
+      font-weight: 600;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+<body>
+  <section class="envelope-screen" id="envelopeScreen">
+    <div class="envelope" id="openEnvelope" role="button" tabindex="0" aria-label="Abrir convite">
+      <div class="seal">ABRIR</div>
+    </div>
+    <p class="envelope-hint">Toque no envelope para abrir o convite</p>
+  </section>
+
+  <main class="invite-card" id="inviteCard">
+    <span class="tag">Você está convidado</span>
+    <h1 id="eventTitle">Festa de Confraternização</h1>
+    <p class="subtitle" id="eventMessage">
+      Vamos celebrar juntos esse momento especial com boa música, comida e ótimas companhias.
+    </p>
+
+    <div class="details">
+      <div><strong>Data:</strong> <span id="eventDate">19/12/2026</span></div>
+      <div><strong>Horário:</strong> <span id="eventTime">19h30</span></div>
+      <div><strong>Local:</strong> <span id="eventLocation">Rua XV de Novembro, 1200 - Centro, Curitiba/PR</span></div>
+    </div>
+
+    <div class="actions">
+      <a class="btn btn-primary" id="rsvpBtn" href="#" target="_blank" rel="noopener noreferrer">
+        Confirmar presença no WhatsApp
+      </a>
+      <button type="button" class="btn btn-secondary" id="copyAddressBtn">
+        Copiar endereço
+      </button>
+      <a class="btn btn-secondary" id="mapBtn" href="#" target="_blank" rel="noopener noreferrer">
+        Ver no mapa
+      </a>
+    </div>
+
+    <p class="toast" id="toastMessage"></p>
+  </main>
+
+  <script>
+    const CONFIG = {
+      titulo: "Festa de Confraternização",
+      mensagem: "Vamos celebrar juntos esse momento especial com boa música, comida e ótimas companhias.",
+      data: "19/12/2026",
+      horario: "19h30",
+      endereco: "Rua XV de Novembro, 1200 - Centro, Curitiba/PR",
+      whatsappNumero: "5541999999999"
+    };
+
+    const envelopeScreen = document.getElementById("envelopeScreen");
+    const inviteCard = document.getElementById("inviteCard");
+    const openEnvelope = document.getElementById("openEnvelope");
+    const rsvpBtn = document.getElementById("rsvpBtn");
+    const mapBtn = document.getElementById("mapBtn");
+    const copyAddressBtn = document.getElementById("copyAddressBtn");
+    const toastMessage = document.getElementById("toastMessage");
+
+    document.getElementById("eventTitle").textContent = CONFIG.titulo;
+    document.getElementById("eventMessage").textContent = CONFIG.mensagem;
+    document.getElementById("eventDate").textContent = CONFIG.data;
+    document.getElementById("eventTime").textContent = CONFIG.horario;
+    document.getElementById("eventLocation").textContent = CONFIG.endereco;
+
+    const textoWhatsApp = encodeURIComponent(
+      `Olá! Confirmo minha presença no evento "${CONFIG.titulo}" (${CONFIG.data} às ${CONFIG.horario}).`
+    );
+    rsvpBtn.href = `https://wa.me{CONFIG.whatsappNumero}?text=${textoWhatsApp}`;
+    mapBtn.href = `https://google.com{encodeURIComponent(CONFIG.endereco)}`;
+
+    function revelarConvite() {
+      envelopeScreen.style.display = "none";
+      inviteCard.classList.add("active");
+    }
+
+    openEnvelope.addEventListener("click", revelarConvite);
+    openEnvelope.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        revelarConvite();
+      }
+    });
+
+    copyAddressBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(CONFIG.endereco);
+        toastMessage.textContent = "Endereço copiado!";
+      } catch {
+        toastMessage.textContent = "Não foi possível copiar automaticamente.";
+      }
+    });
+  </script>
+</body>
+</html>
